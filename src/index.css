@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cos-bg: #070711;
+    --cos-surface: #101020;
+    --cos-surface-glass: rgba(16, 16, 32, 0.72);
+    --cos-purple: #A855F7;
+    --cos-pink: #EC4899;
+    --cos-blue: #3B82F6;
+    --cos-cyan: #06B6D4;
+    --cos-text: #F8FAFC;
+    --cos-muted: #A1A1AA;
+    --cos-border: rgba(168, 85, 247, 0.22);
+    --cos-border-subtle: rgba(248, 250, 252, 0.09);
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--cos-bg);
+    color: var(--cos-text);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--cos-bg);
+    color: var(--cos-text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+}
+
+/* Cosmic & Cyberpunk Glass Surfaces */
+.bg-cosmic-mesh {
+  background-color: #070711;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 12% 8%, rgba(168, 85, 247, 0.16), transparent 62%),
+    radial-gradient(ellipse 58% 42% at 88% 12%, rgba(6, 182, 212, 0.14), transparent 60%),
+    radial-gradient(ellipse 52% 44% at 78% 84%, rgba(236, 72, 153, 0.11), transparent 62%),
+    radial-gradient(ellipse 64% 52% at 24% 92%, rgba(59, 130, 246, 0.12), transparent 65%);
+}
+
+.cyber-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glass-panel {
+  background: linear-gradient(155deg, rgba(16, 16, 32, 0.84), rgba(7, 7, 17, 0.78));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(248, 250, 252, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.glass-card {
+  background: rgba(16, 16, 32, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(248, 250, 252, 0.1);
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(6, 182, 212, 0.42);
+  box-shadow:
+    0 14px 36px -14px rgba(168, 85, 247, 0.25),
+    0 0 24px -10px rgba(6, 182, 212, 0.28);
+}
+
+.neon-rainbow-text {
+  background: linear-gradient(90deg, #A855F7 0%, #EC4899 34%, #3B82F6 68%, #06B6D4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glow-cta {
+  background: linear-gradient(120deg, #A855F7 0%, #EC4899 38%, #3B82F6 72%, #06B6D4 100%);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  box-shadow:
+    0 10px 30px -8px rgba(168, 85, 247, 0.52),
+    0 0 22px -6px rgba(6, 182, 212, 0.4);
+  transition: transform 180ms ease, box-shadow 220ms ease, filter 220ms ease, background-position 350ms ease;
+}
+
+.glow-cta:hover {
+  filter: brightness(1.08);
+  background-position: 100% 50%;
+  box-shadow:
+    0 14px 36px -6px rgba(236, 72, 153, 0.48),
+    0 0 28px -4px rgba(6, 182, 212, 0.55);
+}
+
+.glow-cta:active {
+  transform: scale(0.985);
+}
+
+.input-cosmic {
+  background: rgba(7, 7, 17, 0.85);
+  border: 1px solid rgba(161, 161, 170, 0.22);
+  color: #F8FAFC;
+  border-radius: 0.75rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.input-cosmic:focus {
+  outline: none;
+  border-color: #06B6D4;
+  background: rgba(16, 16, 32, 0.92);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18), 0 0 18px -6px rgba(168, 85, 247, 0.35);
+}
+
+/* =========================================================
+   EFFECT 1 — SCROLL ZOOM HERO
+   ========================================================= */
+.scroll-zoom-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: #070711;
+}
+
+.scroll-zoom-hero__background {
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  transform-origin: center;
+  will-change: transform, filter;
+}
+
+.scroll-zoom-hero__content {
+  position: relative;
+  z-index: 2;
+  width: min(920px, 92%);
+  text-align: center;
+  margin-inline: auto;
+  padding-block: 4.5rem 2.5rem;
+}
+
+.scroll-zoom-hero__content h1 {
+  font-size: clamp(2.25rem, 4.2vw, 3.25rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.scroll-zoom-hero__content p {
+  color: #cbd5e1;
+  font-size: clamp(0.9375rem, 1.35vw, 1.0625rem);
+  line-height: 1.6;
+  margin-top: 1.125rem;
+}
+
+/* =========================================================
+   EFFECT 2 — ANIMATED TEXT REVEAL
+   ========================================================= */
+.text-reveal {
+  display: inline;
+}
+
+.text-reveal__word {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, opacity, filter;
+}
+
+/* =========================================================
+   EFFECT 3 — INTERACTIVE 3D TILT CARD & SPOTLIGHT
+   ========================================================= */
+.tilt-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(16, 16, 32, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(168, 85, 247, 0.22);
+  transition: border-color 250ms ease, box-shadow 250ms ease;
+  will-change: transform;
+}
+
+.tilt-card:hover {
+  border-color: rgba(168, 85, 247, 0.62);
+  box-shadow: 0 20px 44px -18px rgba(168, 85, 247, 0.3), 0 0 28px -12px rgba(6, 182, 212, 0.28);
+}
+
+.tilt-card__spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tilt-card__content {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   EFFECT 8 — ANIMATED GRADIENT BORDER
+   ========================================================= */
+@property --cos-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes cos-gradient-spin {
+  to {
+    --cos-angle: 360deg;
+  }
+}
+
+.gradient-border-box {
+  position: relative;
+  border-radius: 24px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--cos-angle, 0deg),
+    #A855F7,
+    #EC4899,
+    #3B82F6,
+    #06B6D4,
+    #A855F7
+  );
+  animation: cos-gradient-spin 7s linear infinite;
+}
+
+.gradient-border-box__inner {
+  border-radius: calc(24px - 1.5px);
+  background: rgba(10, 10, 22, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@keyframes cos-orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orb-spin {
+  animation: cos-orb-spin 3.2s linear infinite;
+}
+
+/* =========================================================
+   REDUCED MOTION SUPPORT
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tilt-card {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.reduced-motion .tilt-card {
+  transform: none !important;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(16, 16, 32, 0.45);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.6);
+}
